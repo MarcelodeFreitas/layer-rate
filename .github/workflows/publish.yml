@@ -1,0 +1,68 @@
+name: Publish layer-rate-plugin to npm
+
+# Publishes only when the version in layer-rate-plugin/package.json is not on npm yet.
+# npm logs in with trusted publishing (OpenID Connect), so no npm token is stored.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "layer-rate-plugin/**"
+      - "layer-rate-core/**"
+      - "layer-rate-cli/**"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -w layer-rate-plugin
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # trusted publishing: lets npm verify this workflow
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships an older npm.
+      - run: npm install -g npm@11
+      - name: Check whether this version is already on npm
+        id: version
+        working-directory: layer-rate-plugin
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "layer-rate-plugin@$VERSION" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "layer-rate-plugin@$VERSION is already on npm; nothing to publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: steps.version.outputs.exists == 'false'
+        working-directory: layer-rate-plugin
+        run: npm publish --access public
