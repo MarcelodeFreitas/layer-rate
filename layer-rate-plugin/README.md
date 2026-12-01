@@ -20,7 +20,7 @@ When the plugin is enabled, Claude Code asks for your shared shop settings: elec
 **OpenCode** (one line):
 
 ```sh
-opencode plugin add 'github:MarcelodeFreitas/layer-rate#main::path:layer-rate-plugin'
+opencode plugin add layer-rate-plugin
 ```
 
 Then set your shop settings once. In `~/.config/opencode/opencode.json`, change the entry that `plugin add` wrote so it looks like this:
@@ -29,7 +29,7 @@ Then set your shop settings once. In `~/.config/opencode/opencode.json`, change 
 {
   "plugins": [
     {
-      "package": "github:MarcelodeFreitas/layer-rate#main::path:layer-rate-plugin",
+      "package": "layer-rate-plugin",
       "options": {
         "electricity_cost_per_kwh": 0.2,
         "labor_cost_per_hour": 10,
@@ -45,12 +45,12 @@ Then set your shop settings once. In `~/.config/opencode/opencode.json`, change 
 }
 ```
 
-Use the same package string that `plugin add` wrote. The optional `dataDir` option sets where `printers.json` and `presets.json` are kept; the default is `~/.config/opencode/layer-rate`. The skill appears as `layer-rate-quote`.
+The optional `dataDir` option sets where `printers.json` and `presets.json` are kept; the default is `~/.config/opencode/layer-rate`. The skill appears as `layer-rate-quote`.
 
 If `plugin add` fails on Windows, install the package into a folder and point OpenCode at it:
 
 ```sh
-npm install --prefix "$HOME/.config/opencode/layer-rate-pkg" "github:MarcelodeFreitas/layer-rate#main::path:layer-rate-plugin"
+npm install --prefix "$HOME/.config/opencode/layer-rate-pkg" layer-rate-plugin
 ```
 
 Then put the absolute path `C:/Users/<you>/.config/opencode/layer-rate-pkg/node_modules/layer-rate-plugin` in `plugins`. `~` is not expanded there.
