@@ -1,11 +1,18 @@
 {
   "name": "layer-rate-plugin",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.3.2",
+  "description": "LayerRate 3D print pricing for Claude Code and OpenCode: a transparent quote and cost breakdown from grams, print time and your shop costs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarcelodeFreitas/layer-rate.git",
+    "directory": "layer-rate-plugin"
+  },
   "type": "module",
+  "exports": { ".": "./index.js" },
   "scripts": {
-    "build": "rolldown ../layer-rate-cli/dist/index.js --file cli/layer-rate.mjs --format esm --platform node",
-    "test": "npm run build && vitest run"
+    "bundle": "rolldown ../layer-rate-cli/dist/index.js --file cli/layer-rate.mjs --format esm --platform node",
+    "test": "npm run bundle && vitest run"
   },
   "devDependencies": {
     "layer-rate-core": "^0.1.0",
