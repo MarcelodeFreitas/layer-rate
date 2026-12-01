@@ -1,6 +1,6 @@
 {
   "name": "layer-rate",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Price FDM 3D print jobs with the LayerRate calculator: a transparent quote and cost breakdown from grams, print time and your shop costs.",
   "keywords": ["3d-printing", "pricing", "quotes", "fdm"],
   "license": "MIT",

@@ -8,7 +8,7 @@
     "layer-rate-web"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspaces --if-present && npm run bundle -w layer-rate-plugin",
     "test": "npm run test --workspaces",
     "typecheck": "npm run build --workspace layer-rate-core && npm run typecheck --workspaces --if-present"
   }

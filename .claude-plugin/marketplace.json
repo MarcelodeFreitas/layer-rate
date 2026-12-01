@@ -1,0 +1,14 @@
+{
+  "name": "layer-rate",
+  "owner": {
+    "name": "LayerRate contributors"
+  },
+  "description": "Marketplace for the LayerRate 3D print pricing plugin.",
+  "plugins": [
+    {
+      "name": "layer-rate",
+      "source": "./layer-rate-plugin",
+      "description": "Price FDM 3D print jobs with the LayerRate calculator, using a bundled CLI that needs no other install."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ These apply to every printer. Current values:
 - Material costs per kg: `${user_config.material_costs_per_kg}`
 - Currency: `${user_config.currency}`
 
-If any of these is empty, or still shows the literal text `${user_config.`, stop and ask the user for it. Tell them they can set it in `/config`. Never guess a shop value.
+If any of these is empty, or still shows the literal text `${user_config.`, stop and ask the user for it. Tell them where to set it: in Claude Code, `/config`; in OpenCode, the `options` of the layer-rate entry in `opencode.json`. Never guess a shop value.
 
 ## 2. Choose the printer
 

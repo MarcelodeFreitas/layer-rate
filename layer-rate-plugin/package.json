@@ -1,11 +1,12 @@
 {
   "name": "layer-rate-plugin",
-  "version": "0.1.0",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
+  "exports": { ".": "./index.js" },
   "scripts": {
-    "build": "rolldown ../layer-rate-cli/dist/index.js --file cli/layer-rate.mjs --format esm --platform node",
-    "test": "npm run build && vitest run"
+    "bundle": "rolldown ../layer-rate-cli/dist/index.js --file cli/layer-rate.mjs --format esm --platform node",
+    "test": "npm run bundle && vitest run"
   },
   "devDependencies": {
     "layer-rate-core": "^0.1.0",
